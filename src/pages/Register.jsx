@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import AuthShell from "../components/layout/AuthShell.jsx";
 import bg from "../assets/bg-auth.jpg";
 import PageShell from "../components/layout/PageShell.jsx";
+import { saveRegisteredUser } from "../utils/auth.js";
 
 export default function Register() {
   const nav = useNavigate();
@@ -16,7 +17,7 @@ export default function Register() {
     e.preventDefault();
     setErr("");
 
-    if (!email || !password) {
+    if (!email || !password || !confirm) {
       setErr("Semua field wajib diisi.");
       return;
     }
@@ -26,7 +27,18 @@ export default function Register() {
       return;
     }
 
-    // simulasi daftar sukses
+    const res = saveRegisteredUser({
+      username: email.split("@")[0],
+      email,
+      password,
+      avatar: "",
+    });
+
+    if (!res.ok) {
+      setErr(res.message || "Gagal daftar.");
+      return;
+    }
+
     nav("/login");
   };
 
